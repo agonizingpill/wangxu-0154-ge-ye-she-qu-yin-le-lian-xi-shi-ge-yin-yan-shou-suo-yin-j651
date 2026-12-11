@@ -98,7 +98,10 @@ def passing_readings(conn, body, role):
 
     data = rows(
         conn,
-        'SELECT p.report,p.reading,r.max_db FROM reports p JOIN rooms r USING(room) WHERE p.reading<=r.max_db AND r.centre=? ORDER BY p.reading,p.report  LIMIT 100',
+        """SELECT p.report,p.reading,r.max_db FROM reports p JOIN rooms r USING(room)
+            WHERE p.reading<=r.max_db AND r.centre=?
+              AND p.state='released' AND r.state='open' AND p.room_revision=r.revision
+            ORDER BY p.reading,p.report LIMIT 100""",
         (centre,),
     )
     return {

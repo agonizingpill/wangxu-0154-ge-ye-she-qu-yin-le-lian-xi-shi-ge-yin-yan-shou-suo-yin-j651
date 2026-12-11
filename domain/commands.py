@@ -1,5 +1,5 @@
 """业务命令和角色边界。"""
-from domain import room, report, change, generation, route
+from domain import room, report, change, generation, route, transfer
 
 OPERATIONS = {
     'register-room': (room.register_room, ('admin',)),
@@ -48,6 +48,8 @@ OPERATIONS = {
     'generation-bindings': (route.generation_bindings, ('operator', 'admin')),
     'shift-traffic': (route.shift_traffic, ('admin',)),
     'search-reports': (route.search_reports, ('viewer', 'operator', 'admin')),
+    'open-transfer': (transfer.open_transfer, ('operator', 'admin')),
+    'transfer-record': (transfer.transfer_record, ('viewer', 'operator', 'admin')),
 }
 
 # Business decisions must be recomputed against current revisions and controls.

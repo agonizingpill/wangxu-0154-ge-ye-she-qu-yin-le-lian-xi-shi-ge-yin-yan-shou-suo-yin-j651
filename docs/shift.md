@@ -11,6 +11,7 @@
 - 索引事务日志。发布记录读写按实际验收事件顺序；报告版与日志行为一致，生成新索引按连续游标回放。
 - 索引代际与增量倒排。每代复制父代已验收文档，再按游标差异更新倒排。完成后代不可直接编辑；可对比热词和覆盖度。
 - 灰度线上查询与回滚。稳定请求桶控制索引切流，回滚只切指针；旧代仍需逐验实时报告和房间资格。
+- 转场单。开单时冻结当时仍开放、当月报告仍有效的房间，晚到的撤回只影响下一张新单。两馆各出一间配成一对，同一间房在一张单上只用一次；先配足对数，再让需重新调音的场次最少，最后让相差最多的那对尽量接近。
 
 ## 使用演示记录走完整班次
 
@@ -22,3 +23,12 @@
 6. `search-reports`（viewer）提交 `{"route": "route-base", "query": "quiet cello", "visitor": "visitor-7"}`。响应状态 200，核对 `{"reason": "no_current_report", "generation": "next"}`。
 7. `shift-traffic`（admin）提交 `{"route": "route-base", "revision": 2, "live_generation": "base", "gray_generation": "next", "percent": 0}`。响应状态 200，核对 `{"revision": 3}`。
 8. `search-reports`（viewer）提交 `{"route": "route-base", "query": "quiet cello", "visitor": "visitor-7"}`。响应状态 200，核对 `{"reason": "no_current_report", "generation": "base"}`。
+
+## 开转场单与查配对
+
+`open-transfer`（operator/admin）提交 `{"transfer_order": "T1", "month": 6, "east_centre": "hall-east", "west_centre": "hall-west"}`。
+可选字段缺省时两馆分别为 `hall-east`、`hall-west`。响应给出开单时两馆各有多少间可用、
+配成几对、需重新调音几场、最大相差几分贝，以及每对的房号和差值、落单的房间。
+
+同一单号重试返回签单时保存的配对，不会换房；晚到的撤回记录从下一张新单起算。
+`transfer-record`（三角色）按单号读取同一份结果。

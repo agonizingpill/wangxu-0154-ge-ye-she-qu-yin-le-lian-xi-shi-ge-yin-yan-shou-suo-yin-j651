@@ -18,8 +18,8 @@ HTTP 先 `POST /session` 取得短期令牌，然后将 JSON 发送给 `POST /co
 
 ## 业务操作
 
-- 三角色均可用 `room-record`、`centre-inventory`、`studio-sizes`、`quiet-rooms`、`panel-groups`、`report-record`、`room-reports`、`monthly-proofs`、`passing-readings`、`change-record`、`report-change-log`、`change-pages`、`action-counts`、`changes-at-revision`、`index-backlog`、`generation-record`、`generation-history`、`posting-terms`、`report-posting-list`、`candidate-coverage`、`route-record`、`gray-sets`、`rollout-levels`、`full-gray`、`search-reports`。
-- 操作员和管理员可用 `suspended-rooms`、`open-volume`、`record-report`、`examiner-reports`、`closed-certificates`、`weak-soundroom`、`append-change`、`removed-index-events`、`changes-by-centre`、`obsolete-generations`、`branch-extensions`、`stale-posting-review`、`production-index`、`generation-bindings`。
+- 三角色均可用 `room-record`、`centre-inventory`、`studio-sizes`、`quiet-rooms`、`panel-groups`、`report-record`、`room-reports`、`monthly-proofs`、`passing-readings`、`change-record`、`report-change-log`、`change-pages`、`action-counts`、`changes-at-revision`、`index-backlog`、`generation-record`、`generation-history`、`posting-terms`、`report-posting-list`、`candidate-coverage`、`route-record`、`gray-sets`、`rollout-levels`、`full-gray`、`search-reports`、`transfer-record`。
+- 操作员和管理员可用 `suspended-rooms`、`open-volume`、`record-report`、`examiner-reports`、`closed-certificates`、`weak-soundroom`、`append-change`、`removed-index-events`、`changes-by-centre`、`obsolete-generations`、`branch-extensions`、`stale-posting-review`、`production-index`、`generation-bindings`、`open-transfer`。
 - 管理员专用 `register-room`、`suspend-room`、`withdraw-report`、`build-generation`、`retire-generation`、`open-route`、`shift-traffic`。
 
 [值班交接](docs/shift.md)列出工作流、业务规则和故障分支。实例数据放在 `fixtures/day.json`，业务处理位于 `domain/`，`runtime/` 提供本地 HTTP、授权、审计与 SQLite WAL，`tests/` 包含回归测试。
