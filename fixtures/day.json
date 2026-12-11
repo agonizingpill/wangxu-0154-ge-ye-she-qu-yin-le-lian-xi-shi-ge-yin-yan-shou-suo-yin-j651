@@ -1,0 +1,178 @@
+{
+  "intake": [
+    [
+      "register-room",
+      "admin",
+      {
+        "room": "reed",
+        "centre": "hall-west",
+        "volume": 43,
+        "max_db": 52,
+        "wall": "double panel"
+      }
+    ],
+    [
+      "record-report",
+      "operator",
+      {
+        "report": "report9",
+        "room": "reed",
+        "reading": 47,
+        "inspector": "Ayla",
+        "month": 2,
+        "remarks": "quiet cello panel"
+      }
+    ],
+    [
+      "append-change",
+      "operator",
+      {
+        "change": "event1",
+        "report": "report9",
+        "revision": 1,
+        "action": "upsert"
+      }
+    ],
+    [
+      "build-generation",
+      "admin",
+      {
+        "generation": "base",
+        "parent": "root",
+        "through": 1
+      }
+    ],
+    [
+      "open-route",
+      "admin",
+      {
+        "route": "route-base",
+        "live_generation": "base",
+        "gray_generation": "base",
+        "percent": 0,
+        "salt": "winter"
+      }
+    ]
+  ],
+  "scenario": [
+    [
+      "02-base",
+      "search-reports",
+      "viewer",
+      {
+        "route": "route-base",
+        "query": "quiet cello",
+        "visitor": "visitor-7"
+      },
+      200,
+      {
+        "reason": "matched",
+        "generation": "base"
+      }
+    ],
+    [
+      "03-withdraw",
+      "withdraw-report",
+      "admin",
+      {
+        "report": "report9",
+        "revision": 1
+      },
+      200,
+      {
+        "revision": 2
+      }
+    ],
+    [
+      "event",
+      "append-change",
+      "operator",
+      {
+        "change": "erase",
+        "report": "report9",
+        "revision": 2,
+        "action": "remove"
+      },
+      200,
+      {
+        "change": "erase"
+      }
+    ],
+    [
+      "build",
+      "build-generation",
+      "admin",
+      {
+        "generation": "next",
+        "parent": "base",
+        "through": 2
+      },
+      200,
+      {
+        "generation": "next"
+      }
+    ],
+    [
+      "new-traffic",
+      "shift-traffic",
+      "admin",
+      {
+        "route": "route-base",
+        "revision": 1,
+        "live_generation": "base",
+        "gray_generation": "next",
+        "percent": 100
+      },
+      200,
+      {
+        "revision": 2
+      }
+    ],
+    [
+      "04-gray",
+      "search-reports",
+      "viewer",
+      {
+        "route": "route-base",
+        "query": "quiet cello",
+        "visitor": "visitor-7"
+      },
+      200,
+      {
+        "reason": "no_current_report",
+        "generation": "next"
+      }
+    ],
+    [
+      "return",
+      "shift-traffic",
+      "admin",
+      {
+        "route": "route-base",
+        "revision": 2,
+        "live_generation": "base",
+        "gray_generation": "next",
+        "percent": 0
+      },
+      200,
+      {
+        "revision": 3
+      }
+    ],
+    [
+      "05-rollback-safe",
+      "search-reports",
+      "viewer",
+      {
+        "route": "route-base",
+        "query": "quiet cello",
+        "visitor": "visitor-7"
+      },
+      200,
+      {
+        "reason": "no_current_report",
+        "generation": "base"
+      }
+    ]
+  ]
+}
